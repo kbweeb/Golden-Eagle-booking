@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Golden Eagle Cinema: Seat Booking
 
-## Getting Started
+A cinema seat reservation app built with **Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Framer Motion**.
 
-First, run the development server:
+![Seat selection](./Screenshot%202026-08-03%20150026.png)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+**Customer view**
+- Pick a movie and showtime
+- An interactive seating map with available, selected, occupied, reserved and out-of-order seats
+- A checkout step with a booking summary
+
+**Admin view**
+- A dashboard to manage the seating
+- Change the status of individual seats, e.g. mark one out of order
+
+## How it's built
+
+```
+src/app/page.tsx              switches between customer and admin views and booking steps
+src/components/MovieSelector  movie and showtime picker
+src/components/SeatingMap     seat grid rendering and selection
+src/components/Checkout       order summary
+src/components/AdminDashboard seat management
+src/hooks/useReservation.ts   all booking state in one custom hook
+src/lib/mockData.ts           sample movies, showtimes and seat layouts
+src/types/                    shared TypeScript types
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Booking state lives in a single `useReservation` hook, so the views just read from it and call its actions. There's no backend yet, and the data comes from `mockData.ts`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run it
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev     # http://localhost:3000
+```
 
-## Learn More
+## Next steps
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A real backend for persistent bookings, a seat-hold timeout to prevent double bookings, and payments.
